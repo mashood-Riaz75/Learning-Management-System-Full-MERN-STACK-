@@ -1,0 +1,91 @@
+/* Admin Navbar Styling */
+
+.admin-navbar {
+  animation: slideDown 0.5s ease-out;
+  position: relative;
+  z-index: 100;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.navbar-space {
+  display: flex;
+  align-items: center;
+  gap: 24px !important;
+}
+
+.logout-btn {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-weight: 600 !important;
+}
+
+.logout-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(245, 87, 108, 0.4) !important;
+}
+
+.logout-btn:active {
+  transform: translateY(0);
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .admin-navbar {
+    padding: 0 20px !important;
+    height: 65px;
+  }
+
+  .navbar-space {
+    gap: 16px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .admin-navbar {
+    padding: 0 16px !important;
+    height: 60px;
+    flex-wrap: wrap;
+  }
+
+  .admin-navbar .ant-space-large {
+    gap: 8px !important;
+  }
+
+  .navbar-space {
+    gap: 8px !important;
+    font-size: 12px;
+  }
+
+  .logout-btn {
+    font-size: 11px !important;
+    padding: 4px 8px !important;
+    height: 28px !important;
+  }
+}
+
+@media (max-width: 576px) {
+  .admin-navbar {
+    padding: 0 12px !important;
+    height: 56px;
+  }
+
+  .navbar-space {
+    gap: 4px !important;
+    font-size: 11px;
+  }
+
+  .logout-btn {
+    font-size: 10px !important;
+    padding: 2px 6px !important;
+    height: 24px !important;
+  }
+}

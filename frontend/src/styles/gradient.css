@@ -1,0 +1,6 @@
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: linear-gradient(145deg, #b7c4ff, #1a0056);
+  min-height: 100vh;
+}

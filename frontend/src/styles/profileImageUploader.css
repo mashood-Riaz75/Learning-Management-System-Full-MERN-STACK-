@@ -1,0 +1,326 @@
+/* ==================== PROFILE IMAGE UPLOADER ==================== */
+
+.profile-uploader-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  transition: all 0.3s ease;
+}
+
+/* ==================== PROFILE IMAGE FRAME ==================== */
+.profile-image-frame {
+  position: relative;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 10px 40px rgba(102, 126, 234, 0.3);
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  padding: 4px;
+  animation: profileFrameEntry 0.5s ease-out;
+}
+
+@keyframes profileFrameEntry {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.profile-image-display {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+  background: #f5f5f5;
+  transition: transform 0.3s ease;
+}
+
+.profile-image-frame:hover .profile-image-display {
+  transform: scale(1.05);
+}
+
+/* ==================== PREVIEW BADGE ==================== */
+.preview-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: linear-gradient(135deg, #f093fb, #f5576c);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 12px rgba(245, 87, 108, 0.4);
+  animation: badgeSlideIn 0.3s ease-out;
+}
+
+@keyframes badgeSlideIn {
+  from {
+    opacity: 0;
+    transform: translate(10px, -10px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+
+/* ==================== UPLOAD CONTROLS ==================== */
+.upload-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  align-items: center;
+}
+
+/* ==================== UPLOAD LABEL ==================== */
+.upload-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: white;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-size: 14px;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+  white-space: nowrap;
+}
+
+.upload-label:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+}
+
+.upload-label:active {
+  transform: translateY(0);
+}
+
+.camera-icon {
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+}
+
+.upload-text {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ==================== FILE INPUT ==================== */
+.file-input-hidden {
+  display: none;
+}
+
+/* ==================== PREVIEW ACTIONS ==================== */
+.preview-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  width: 100%;
+  animation: actionsSlideUp 0.3s ease-out;
+}
+
+@keyframes actionsSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==================== BUTTONS ==================== */
+.btn-save,
+.btn-cancel {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.btn-save {
+  background: linear-gradient(135deg, #11998e, #38ef7d);
+  color: white;
+  box-shadow: 0 4px 12px rgba(17, 153, 142, 0.3);
+}
+
+.btn-save:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(17, 153, 142, 0.4);
+}
+
+.btn-save:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-save:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-cancel {
+  background: linear-gradient(135deg, #ee0979, #ff6a00);
+  color: white;
+  box-shadow: 0 4px 12px rgba(238, 9, 121, 0.3);
+}
+
+.btn-cancel:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(238, 9, 121, 0.4);
+}
+
+.btn-cancel:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-cancel:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ==================== UPLOAD HINT ==================== */
+.upload-hint {
+  font-size: 12px;
+  color: #999;
+  text-align: center;
+  font-style: italic;
+  margin-top: 5px;
+}
+
+/* ==================== RESPONSIVE DESIGN ==================== */
+
+@media (max-width: 768px) {
+  .profile-image-frame {
+    width: 140px;
+    height: 140px;
+  }
+
+  .upload-label {
+    padding: 10px 18px;
+    font-size: 12px;
+  }
+
+  .btn-save,
+  .btn-cancel {
+    padding: 8px 16px;
+    font-size: 12px;
+  }
+
+  .preview-badge {
+    font-size: 10px;
+    padding: 5px 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .profile-image-frame {
+    width: 120px;
+    height: 120px;
+  }
+
+  .upload-label {
+    padding: 8px 14px;
+    font-size: 11px;
+    gap: 5px;
+  }
+
+  .camera-icon {
+    font-size: 16px;
+  }
+
+  .btn-save,
+  .btn-cancel {
+    padding: 7px 12px;
+    font-size: 11px;
+    gap: 4px;
+  }
+
+  .preview-actions {
+    gap: 8px;
+  }
+
+  .upload-hint {
+    font-size: 11px;
+  }
+}
+
+/* ==================== ANIMATION ON UPLOAD ==================== */
+@keyframes uploadPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(17, 153, 142, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(17, 153, 142, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(17, 153, 142, 0);
+  }
+}
+
+.profile-image-frame.uploading {
+  animation: uploadPulse 1s infinite;
+}
+
+/* ==================== ERROR STATE ==================== */
+.profile-uploader-wrapper.error .profile-image-frame {
+  box-shadow: 0 10px 40px rgba(255, 87, 108, 0.3);
+  border: 2px solid #ff5757;
+}
+
+/* ==================== SUCCESS STATE ==================== */
+@keyframes successBounce {
+  0% {
+    transform: scale(0.95);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.profile-uploader-wrapper.success .profile-image-frame {
+  animation: successBounce 0.4s ease-out;
+}
+
+/* ==================== PRINT STYLES ==================== */
+@media print {
+  .profile-uploader-wrapper {
+    margin: 0 auto;
+  }
+
+  .upload-label,
+  .preview-actions,
+  .upload-hint {
+    display: none;
+  }
+
+  .profile-image-frame {
+    box-shadow: none;
+    border: 1px solid #ddd;
+  }
+}

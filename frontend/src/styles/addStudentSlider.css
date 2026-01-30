@@ -1,0 +1,122 @@
+/* ===== Overlay ===== */
+.slider {
+  position: fixed;
+  top: 0;
+  right: -450px;
+  width: 420px;
+  height: 100vh;
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  box-shadow: -5px 0 25px rgba(0, 0, 0, 0.4);
+  transition: right 0.4s ease-in-out;
+  z-index: 1001;
+  padding: 25px;
+  color: black;
+}
+
+/* open state */
+.slider.open {
+  right: 0;
+}
+
+/* ===== Header ===== */
+.slider h3 {
+  font-size: 1.6rem;
+  margin-bottom: 20px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* ===== Close Button ===== */
+.slider .close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  font-size: 20px;
+  cursor: pointer;
+  color: #ff7675;
+  transition: transform 0.2s ease;
+}
+
+.slider .close:hover {
+  transform: scale(1.2);
+}
+
+/* ===== Form ===== */
+.slider form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Inputs & Select */
+.slider input,
+.slider select {
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid black;
+  outline: none;
+  font-size: 14px;
+  color:black;
+}
+
+.slider input::placeholder {
+  color: #0b0b0b;
+}
+
+.slider select option {
+  color: #000;
+}
+
+/* Focus Effect */
+.slider input:focus,
+.slider select:focus {
+  background: rgba(1, 1, 1, 0.25);
+}
+
+/* ===== Checkbox Group ===== */
+.checkbox-group {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 5px;
+}
+
+.checkbox-group label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  cursor: pointer;
+  color : black
+}
+
+.checkbox-group input[type="checkbox"] {
+  accent-color: #00cec9;
+  cursor: pointer;
+}
+
+/* ===== Submit Button ===== */
+.slider button {
+  margin-top: 10px;
+  padding: 12px;
+  border-radius: 8px;
+  border: none;
+  background: linear-gradient(135deg, #00cec9, #0984e3);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.slider button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 206, 201, 0.5);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 480px) {
+  .slider {
+    width: 100%;
+  }
+}
